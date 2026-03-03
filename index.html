@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rhapsody Rinse - Express Car Wash & Premium Detailing</title>
+  <meta name="description" content="Book your express wash or premium detailing service online at Rhapsody Rinse. We offer waxing, polishing, and interior vacuuming with a playful and fresh approach!">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='50%25' font-size='90' text-anchor='middle' dominant-baseline='central'%3E%F0%9F%9A%97%3C/text%3E%3C/svg%3E">
+
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-50: hsl(25 62% 96%);
+      --primary-100: hsl(25 62% 93%);
+      --primary-200: hsl(25 64% 85%);
+      --primary-300: hsl(25 65% 75%);
+      --primary-400: hsl(25 65% 63%);
+      --primary-500: hsl(25 80% 50%); /* Main primary color */
+      --accent-500: hsl(195 80% 50%); /* Main accent color */
+      --color-dark: #212529; /* For footer background for contrast */
+      --color-light: #ffffff; /* For footer text for contrast */
+      --card-border-radius: 8px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif; /* System fonts fallbacks */
+      font-weight: 400;
+      color: #333; /* Dark gray for body text */
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 600;
+      color: var(--primary-500);
+    }
+
+    .bg-primary-500 { background-color: var(--primary-500) !important; }
+    .bg-primary-50 { background-color: var(--primary-50) !important; }
+    .text-primary-500 { color: var(--primary-500) !important; }
+    .btn-accent {
+      background-color: var(--accent-500);
+      border-color: var(--accent-500);
+      color: var(--color-light);
+      border-radius: var(--card-border-radius);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .btn-accent:hover {
+      background-color: hsl(195 80% 40%); /* Slightly darker accent on hover */
+      border-color: hsl(195 80% 40%);
+      color: var(--color-light);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--primary-500) !important;
+      font-size: 1.5rem;
+    }
+    .navbar-nav .nav-link {
+      color: #333 !important;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    .navbar-nav .nav-link:hover {
+      color: var(--primary-500) !important;
+    }
+
+    /* Section Spacing */
+    section {
+      padding: 6rem 0; /* Generous spacing */
+    }
+
+    /* Hero Section Specifics */
+    #hero {
+      background-color: var(--primary-50);
+      padding: 8rem 0;
+    }
+    #hero .hero-image {
+      transition: transform 0.5s ease-in-out;
+    }
+    #hero .hero-image:hover {
+      transform: scale(1.03);
+    }
+
+    /* Card Style: Border Left Accent */
+    .card-border-left-accent {
+      border: 1px solid #e0e0e0;
+      border-left: 5px solid var(--accent-500);
+      border-radius: var(--card-border-radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      background-color: #fff;
+    }
+    .card-border-left-accent:hover {
+      border-left-color: var(--primary-500); /* Hover effect */
+      transform: translateY(-5px);
+    }
+    .card-border-left-accent .card-title {
+      color: var(--primary-500);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Packages Section - Bento Asymmetric / Zigzag */
+    #packages .card {
+        margin-bottom: 1.5rem;
+        border-radius: var(--card-border-radius);
+        overflow: hidden;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    #packages .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    #packages .card-body {
+        padding: 1.5rem;
+    }
+    #packages .card-price {
+        color: var(--primary-500);
+        font-weight: 700;
+        font-size: 1.8rem;
+    }
+    #packages .card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    #packages .card:hover img {
+        transform: scale(1.05);
+    }
+
+    /* Specific Bento Styling (Adjust for responsive behavior) */
+    @media (min-width: 992px) { /* Large screens */
+        .packages-grid-large-left { grid-column: span 2; grid-row: span 2;}
+        .packages-grid-large-right { grid-column: span 2; grid-row: span 2;}
+        #packages .row > .col-lg-8, #packages .row > .col-lg-4 {
+            display: flex;
+            flex-direction: column;
+            justify-content: stretch;
+        }
+        #packages .col-lg-8 .h-100, #packages .col-lg-4 .h-100 {
+            height: 100%;
+        }
+        #packages .card-large {
+            height: 100%;
+        }
+    }
+    @media (min-width: 768px) {
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      .bento-grid .card-large {
+        grid-column: span 2;
+      }
+    }
+
+    /* Icon containers */
+    .icon-container {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border: 2px solid var(--accent-500);
+      border-radius: 50%;
+      color: var(--accent-500);
+      font-size: 1.5rem;
+      margin-right: 1rem;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .icon-container:hover {
+      background-color: var(--accent-500);
+      color: var(--color-light);
+    }
+
+    /* Testimonial Section */
+    #testimonial {
+        background-color: var(--primary-100);
+        padding: 4rem 0;
+    }
+    #testimonial .testimonial-quote {
+        font-size: 1.5rem;
+        line-height: 1.8;
+        font-style: italic;
+        color: #555;
+    }
+    #testimonial .author-image {
+        width: 96px;
+        height: 96px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid var(--primary-500);
+        margin-right: 1.5rem;
+    }
+    #testimonial .author-info {
+        display: flex;
+        align-items: center;
+        margin-top: 2rem;
+    }
+    #testimonial .author-name {
+        font-weight: 600;
+        color: var(--primary-500);
+        font-size: 1.2rem;
+    }
+
+    /* Booking Form */
+    #booking .form-control {
+      border-radius: var(--card-border-radius);
+      border-color: #ddd;
+    }
+    #booking .btn-accent {
+      width: 100%;
+    }
+
+    /* Footer Styles */
+    footer {
+      background-color: var(--color-dark); /* Dark background */
+      color: var(--color-light); /* Light text for contrast */
+      padding: 4rem 0 2rem;
+    }
+    footer a {
+      color: var(--accent-500);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    footer a:hover {
+      color: var(--primary-500);
+    }
+    footer .footer-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary-500) !important;
+    }
+
+    /* Cookie Consent Banner */
+    #cookieConsentBanner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+      z-index: 1000;
+      display: none; /* Hidden by default */
+    }
+    #cookieConsentBanner button {
+      background-color: var(--accent-500);
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      margin-left: 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    #cookieConsentBanner button:hover {
+      background-color: var(--primary-500);
+    }
+  </style>
+
+</head>
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top py-3">
+      <div class="container">
+        <a class="navbar-brand" href="#">Rhapsody Rinse</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#packages">Packages</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#detailing">Detailing</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#booking">Book Now</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#footer">Contact</a>
+            </li>
+            <li class="nav-item ms-lg-3">
+              <a class="btn btn-accent px-4" href="#booking">Book Online</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+<main>
+    <section id="hero" class="d-flex align-items-center">
+      <div class="container">
+        <div class="row align-items-center flex-column-reverse flex-lg-row">
+          <div class="col-lg-6 text-center text-lg-start mb-4 mb-lg-0">
+            <h1 class="display-3 fw-bold mb-4">Squeaky Clean & Shiny Fast at Rhapsody Rinse! 🚗✨</h1>
+            <p class="lead mb-4">Experience the ultimate car spa. From express washes to premium interior detailing, we make your ride sparkle and smell amazing.</p>
+            <a href="#booking" class="btn btn-accent btn-lg px-5 py-3">Book Your Wash Drop-In</a>
+          </div>
+          <div class="col-lg-6 text-center">
+            <img src="images/hero-car-wash-fun.jpeg" class="img-fluid rounded shadow-lg hero-image" alt="A shiny car getting a foam wash" width="640" height="768">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages" class="bg-primary-50">
+      <div class="container">
+        <h2 class="text-center mb-5 display-4 fw-bold">Choose Your Sparkle ✨</h2>
+        <div class="row align-items-stretch">
+          
+          <div class="col-lg-8 mb-4">
+            <div class="card card-large h-100 shadow border-0">
+              <img src="images/package-express-exterior.jpeg" class="card-img-top" alt="Express car wash tunnel" width="512" height="384">
+              <div class="card-body">
+                <h3 class="card-title text-primary-500">The Express Splash 💦</h3>
+                <p class="card-text">Our signature express exterior wash gets you in and out in under 10 minutes with a radiant finish. Perfect for those on the go!</p>
+                <p class="card-price fw-bold mb-0">$15</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 mb-4 d-flex flex-column">
+            <div class="card card-border-left-accent shadow-sm flex-grow-1 p-4 mb-4">
+              <h4 class="card-title text-primary-500">Quick Vac</h4>
+              <p class="card-text">Give your interior a quick yet thorough refresh. We'll vacuum all accessible areas, leaving your carpets and seats clean.</p>
+              <p class="card-price fw-bold mb-0">$10</p>
+            </div>
+            <div class="card card-border-left-accent shadow-sm flex-grow-1 p-4">
+              <h4 class="card-title text-primary-500">Tire Shine</h4>
+              <p class="card-text">Add the finishing touch to your gleaming ride with a premium tire dressing. Your wheels will look as sharp as your paintwork!</p>
+              <p class="card-price fw-bold mb-0">$5</p>
+            </div>
+          </div>
+        </div>
+        <div class="row align-items-stretch">
+          
+          <div class="col-lg-4 mb-4 d-flex flex-column">
+            <div class="card card-border-left-accent shadow-sm flex-grow-1 p-4 mb-4">
+              <h4 class="card-title text-primary-500">Odor Removal</h4>
+              <p class="card-text">Banish those lingering, unpleasant smells from your car's cabin instantly. Our specialized treatment neutralizes odors, leaving a fresh aroma.</p>
+              <p class="card-price fw-bold mb-0">$20</p>
+            </div>
+            <div class="card card-border-left-accent shadow-sm flex-grow-1 p-4">
+              <h4 class="card-title text-primary-500">Carnauba Wax</h4>
+              <p class="card-text">Elevate your paint's protection and shine with a hand-applied coat of premium Carnauba wax. Enhances gloss and provides a protective barrier.</p>
+              <p class="card-price fw-bold mb-0">$25</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-8 mb-4">
+            <div class="card card-large h-100 shadow border-0">
+              <img src="images/package-premium-detailing.jpeg" class="card-img-top" alt="Premium car detailing service" width="512" height="384">
+              <div class="card-body">
+                <h3 class="card-title text-primary-500">The Ultimate Pamper 💎</h3>
+                <p class="card-text">A comprehensive top-to-bottom detail. Includes deep exterior polish, paint sealant, engine bay cleaning, and full interior extraction. Your car will feel brand new!</p>
+                <p class="card-price fw-bold mb-0">$120</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="detailing">
+      <div class="container">
+        <h2 class="text-center mb-5 display-4 fw-bold">Deep Dive: Premium Detailing Services</h2>
+        <p class="lead text-center mb-5">Because your car deserves the best. At Rhapsody Rinse, we go beyond the surface, restoring your vehicle's pristine condition.</p>
+        <div class="row justify-content-center">
+          <div class="col-md-8 col-lg-6 mb-4">
+            <div class="card card-border-left-accent d-flex flex-row align-items-center p-4">
+              <div class="icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16">
+                  <path fill-rule="evenodd" d="M11.5 6.5a1.5 1.5 0 0 1 1.5 1.5v1.442h.75A.75.75 0 0 1 14.5 11v1a.75.75 0 0 1-.75.75h-.75V14h-1v-1.25h-1a.75.75 0 0 1-.75-.75v-1a.75.75 0 0 1 .75-.75h.75V8a.5.5 0 0 0-1 0v.5a.75.75 0 0 1-1.5 0v-.5a2 2 0 1 1 4 0v1.442h.75V11a.75.75 0 0 1-.75.75h-.75V14h-1v-1.25h-1a.75.75 0 0 1-.75-.75v-1a.75.75 0 0 1 .75-.75h.75V7a.5.5 0 0 0-1 0v.5a.75.75 0 0 1-1.5 0v-.5a2 2 0 1 1 4 0V9h-.25a.25.25 0 0 0-.25.25v.5a.25.25 0 0 0 .25.25H12a.5.5 0 0 0 .5-.5V8a1.5 1.5 0 0 1-1.5-1.5zM3 11.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0zm0-7a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0zM6.5 13a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM3 4.5a.5.5 0 0 0 0 1h.5v.5a.5.5 0 0 0 1 0v-.5h.5a.5.5 0 0 0 0-1h-.5v-.5a.5.5 0 0 0-1 0v.5H3zm7 0a.5.5 0 0 0 0 1h.5v.5a.5.5 0 0 0 1 0v-.5h.5a.5.5 0 0 0 0-1h-.5v-.5a.5.5 0 0 0-1 0v.5H10z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="card-title mb-1">Flawless Polishing</h4>
+                <p class="mb-0">Our expert detailers meticulously buff out swirls, light scratches, and oxidation, revealing a mirror-like finish that gleams under any light. Your paint will look vibrant and renewed!</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-8 col-lg-6 mb-4">
+            <div class="card card-border-left-accent d-flex flex-row align-items-center p-4">
+              <div class="icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M12.438 0H3.562A2.562 2.562 0 0 0 1 2.562V13.44A2.562 2.562 0 0 0 3.562 16h8.876A2.562 2.562 0 0 0 15 13.438V2.562A2.562 2.562 0 0 0 12.438 0zM8 4c.553 0 1 .448 1 1s-.447 1-1 1-1-.448-1-1 .447-1 1-1zm0 2.5c.828 0 1.5.672 1.5 1.5s-.672 1.5-1.5 1.5-1.5-.672-1.5-1.5.672-1.5 1.5-1.5zM8 11c-.553 0-1-.448-1-1s.447-1 1-1 1 .448 1 1-.447 1-1 1z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="card-title mb-1">Deep Odor Removal</h4>
+                <p class="mb-0">Our advanced ozone treatments and powerful deep fabric extraction methods eliminate even the most stubborn odors from pets, smoke, and spills. Your cabin will smell fresh and inviting, just like a spring morning 🌸.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-8 col-lg-6 mb-4">
+            <div class="card card-border-left-accent d-flex flex-row align-items-center p-4">
+              <div class="icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16">
+                  <path fill-rule="evenodd" d="M12.985 1.092l-.538.538L14.47 4H7.5c-.276 0-.5.224-.5.5v11c0 .276.224.5.5.5h7c.276 0 .5-.224.5-.5V4.5A.5.5 0 0 0 14.5 4h-.01l.995-2.02c.002-.004.004-.008.006-.012s-.003-.01-.005-.014zM10 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="card-title mb-1">Ceramic & Wax Coatings</h4>
+                <p class="mb-0">Provide superior, long-lasting protection for your vehicle's paint. Choose from our premium Carnauba wax for a deep gloss or opt for a cutting-edge ceramic coating for ultimate durability against environmental elements and UV rays.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonial" class="text-center">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <p class="testimonial-quote mb-4">"Rhapsody Rinse completely transformed my SUV before a big road trip! The expressive exterior wash was lightning fast, and they managed to get rid of a stubborn coffee smell in minutes. Highly recommend! 🚙💨"</p>
+            <div class="author-info justify-content-center">
+              <img src="images/customer-sarah-j.jpeg" alt="Happy customer, Sarah Jenkins, standing by her shiny car" class="author-image">
+              <div>
+                <p class="author-name mb-0">Sarah Jenkins</p>
+                <p class="text-muted mb-0">Satisfied Customer</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="bg-primary-50">
+      <div class="container">
+        <h2 class="text-center mb-5 display-4 fw-bold">Skip the Line! Book Online 📅</h2>
+        <p class="lead text-center mb-5">Easily reserve your premium detailing slot or prepay for your express wash. Choose your preferred service and time.</p>
+        <div class="row justify-content-center">
+          <div class="col-lg-6">
+            <form action="#" method="POST" class="needs-validation" novalidate>
+              <div class="mb-3">
+                <label for="name" class="form-label visually-hidden">Your Name</label>
+                <input type="text" class="form-control form-control-lg" id="name" placeholder="Your Name" required>
+                <div class="invalid-feedback">
+                  Please enter your name.
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label visually-hidden">Your Email</label>
+                <input type="email" class="form-control form-control-lg" id="email" placeholder="Your Email" required>
+                <div class="invalid-feedback">
+                  Please enter a valid email address.
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="serviceSelect" class="form-label visually-hidden">Select Service</label>
+                <select class="form-select form-select-lg" id="serviceSelect" required>
+                  <option selected disabled value="">Select Service</option>
+                  <option>Express Wash</option>
+                  <option>Interior Vacuum</option>
+                  <option>Premium Detailing</option>
+                </select>
+                <div class="invalid-feedback">
+                  Please select a service.
+                </div>
+              </div>
+              <div class="mb-4">
+                <label for="preferredDate" class="form-label visually-hidden">Preferred Date</label>
+                <input type="date" class="form-control form-control-lg" id="preferredDate" required>
+                <div class="invalid-feedback">
+                  Please select a preferred date.
+                </div>
+              </div>
+              <button type="submit" class="btn btn-accent btn-lg px-5 py-3">Lock in my Spot!</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+<footer class="footer mt-auto py-5">
+    <div class="container text-center text-md-start">
+      <div class="row gy-4">
+        <div class="col-md-4">
+          <h5 class="footer-brand mb-3">Rhapsody Rinse</h5>
+          <p class="text-light">Your premier destination for a sparkling clean ride. Quality service with a smile!</p>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-uppercase fw-bold mb-3" style="color: var(--primary-500);">Contact Us</h6>
+          <p class="text-light mb-1">Jefferson Street, New York, New York, 11221, USA</p>
+          <p class="text-light mb-1">Phone: <a href="tel:+13052467426">+1 (305) 246-7426</a></p>
+          <p class="text-light mb-1">Email: <a href="mailto:info@rhapsodyrinse.com">info@rhapsodyrinse.com</a></p>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-uppercase fw-bold mb-3" style="color: var(--primary-500);">Legal</h6>
+          <ul class="list-unstyled">
+            <li><a href="./privacy.html" class="text-light">Privacy Policy</a></li>
+            <li><a href="./tos.html" class="text-light">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4 border-secondary">
+      <div class="text-center text-light">
+        <p class="mb-0">© 2024 Rhapsody Rinse. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  
+  <div id="cookieConsentBanner">
+    <span>We use cookies to ensure you get the best experience on our website.</span>
+    <button id="acceptCookies">Accept</button>
+  </div>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+    (function () {
+      'use strict'
+
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.querySelectorAll('.needs-validation')
+
+      // Loop over them and prevent submission
+      Array.prototype.slice.call(forms)
+        .forEach(function (form) {
+          form.addEventListener('submit', function (event) {
+            if (!form.checkValidity()) {
+              event.preventDefault()
+              event.stopPropagation()
+            }
+
+            form.classList.add('was-validated')
+          }, false)
+        })
+    })()
+
+    // Cookie Consent Logic
+    document.addEventListener('DOMContentLoaded', function() {
+        const consentBanner = document.getElementById('cookieConsentBanner');
+        const acceptButton = document.getElementById('acceptCookies');
+        const cookieName = 'consent_Rhapsody Rinse_cookies'; // Unique prefix + company name
+
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for(let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+
+        function setCookie(name, value, days) {
+            let expires = "";
+            if (days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + (value || "")  + expires + "; path=/";
+        }
+
+        if (!getCookie(cookieName)) {
+            consentBanner.style.display = 'block';
+        }
+
+        acceptButton.addEventListener('click', function() {
+            setCookie(cookieName, 'accepted', 365); // Consent valid for 1 year
+            consentBanner.style.display = 'none';
+        });
+    });
+  </script>
+</body>
+</html>

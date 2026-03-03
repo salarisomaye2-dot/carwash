@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rhapsody Rinse - Express Car Wash & Premium Detailing</title>
+  <meta name="description" content="Book your express wash or premium detailing service online at Rhapsody Rinse. We offer waxing, polishing, and interior vacuuming with a playful and fresh approach!">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='50%25' font-size='90' text-anchor='middle' dominant-baseline='central'%3E%F0%9F%9A%97%3C/text%3E%3C/svg%3E">
+
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-50: hsl(25 62% 96%);
+      --primary-100: hsl(25 62% 93%);
+      --primary-200: hsl(25 64% 85%);
+      --primary-300: hsl(25 65% 75%);
+      --primary-400: hsl(25 65% 63%);
+      --primary-500: hsl(25 80% 50%); /* Main primary color */
+      --accent-500: hsl(195 80% 50%); /* Main accent color */
+      --color-dark: #212529; /* For footer background for contrast */
+      --color-light: #ffffff; /* For footer text for contrast */
+      --card-border-radius: 8px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif; /* System fonts fallbacks */
+      font-weight: 400;
+      color: #333; /* Dark gray for body text */
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 600;
+      color: var(--primary-500);
+    }
+
+    .bg-primary-500 { background-color: var(--primary-500) !important; }
+    .bg-primary-50 { background-color: var(--primary-50) !important; }
+    .text-primary-500 { color: var(--primary-500) !important; }
+    .btn-accent {
+      background-color: var(--accent-500);
+      border-color: var(--accent-500);
+      color: var(--color-light);
+      border-radius: var(--card-border-radius);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .btn-accent:hover {
+      background-color: hsl(195 80% 40%); /* Slightly darker accent on hover */
+      border-color: hsl(195 80% 40%);
+      color: var(--color-light);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--primary-500) !important;
+      font-size: 1.5rem;
+    }
+    .navbar-nav .nav-link {
+      color: #333 !important;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    .navbar-nav .nav-link:hover {
+      color: var(--primary-500) !important;
+    }
+
+    /* Section Spacing */
+    section {
+      padding: 6rem 0; /* Generous spacing */
+    }
+
+    /* Hero Section Specifics */
+    #hero {
+      background-color: var(--primary-50);
+      padding: 8rem 0;
+    }
+    #hero .hero-image {
+      transition: transform 0.5s ease-in-out;
+    }
+    #hero .hero-image:hover {
+      transform: scale(1.03);
+    }
+
+    /* Card Style: Border Left Accent */
+    .card-border-left-accent {
+      border: 1px solid #e0e0e0;
+      border-left: 5px solid var(--accent-500);
+      border-radius: var(--card-border-radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      background-color: #fff;
+    }
+    .card-border-left-accent:hover {
+      border-left-color: var(--primary-500); /* Hover effect */
+      transform: translateY(-5px);
+    }
+    .card-border-left-accent .card-title {
+      color: var(--primary-500);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Packages Section - Bento Asymmetric / Zigzag */
+    #packages .card {
+        margin-bottom: 1.5rem;
+        border-radius: var(--card-border-radius);
+        overflow: hidden;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    #packages .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    #packages .card-body {
+        padding: 1.5rem;
+    }
+    #packages .card-price {
+        color: var(--primary-500);
+        font-weight: 700;
+        font-size: 1.8rem;
+    }
+    #packages .card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    #packages .card:hover img {
+        transform: scale(1.05);
+    }
+
+    /* Specific Bento Styling (Adjust for responsive behavior) */
+    @media (min-width: 992px) { /* Large screens */
+        .packages-grid-large-left { grid-column: span 2; grid-row: span 2;}
+        .packages-grid-large-right { grid-column: span 2; grid-row: span 2;}
+        #packages .row > .col-lg-8, #packages .row > .col-lg-4 {
+            display: flex;
+            flex-direction: column;
+            justify-content: stretch;
+        }
+        #packages .col-lg-8 .h-100, #packages .col-lg-4 .h-100 {
+            height: 100%;
+        }
+        #packages .card-large {
+            height: 100%;
+        }
+    }
+    @media (min-width: 768px) {
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      .bento-grid .card-large {
+        grid-column: span 2;
+      }
+    }
+
+    /* Icon containers */
+    .icon-container {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border: 2px solid var(--accent-500);
+      border-radius: 50%;
+      color: var(--accent-500);
+      font-size: 1.5rem;
+      margin-right: 1rem;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .icon-container:hover {
+      background-color: var(--accent-500);
+      color: var(--color-light);
+    }
+
+    /* Testimonial Section */
+    #testimonial {
+        background-color: var(--primary-100);
+        padding: 4rem 0;
+    }
+    #testimonial .testimonial-quote {
+        font-size: 1.5rem;
+        line-height: 1.8;
+        font-style: italic;
+        color: #555;
+    }
+    #testimonial .author-image {
+        width: 96px;
+        height: 96px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid var(--primary-500);
+        margin-right: 1.5rem;
+    }
+    #testimonial .author-info {
+        display: flex;
+        align-items: center;
+        margin-top: 2rem;
+    }
+    #testimonial .author-name {
+        font-weight: 600;
+        color: var(--primary-500);
+        font-size: 1.2rem;
+    }
+
+    /* Booking Form */
+    #booking .form-control {
+      border-radius: var(--card-border-radius);
+      border-color: #ddd;
+    }
+    #booking .btn-accent {
+      width: 100%;
+    }
+
+    /* Footer Styles */
+    footer {
+      background-color: var(--color-dark); /* Dark background */
+      color: var(--color-light); /* Light text for contrast */
+      padding: 4rem 0 2rem;
+    }
+    footer a {
+      color: var(--accent-500);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    footer a:hover {
+      color: var(--primary-500);
+    }
+    footer .footer-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary-500) !important;
+    }
+
+    /* Cookie Consent Banner */
+    #cookieConsentBanner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+      z-index: 1000;
+      display: none; /* Hidden by default */
+    }
+    #cookieConsentBanner button {
+      background-color: var(--accent-500);
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      margin-left: 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    #cookieConsentBanner button:hover {
+      background-color: var(--primary-500);
+    }
+  </style>
+
+</head>
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top py-3">
+      <div class="container">
+        <a class="navbar-brand" href="#">Rhapsody Rinse</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#packages">Packages</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#detailing">Detailing</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#booking">Book Now</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#footer">Contact</a>
+            </li>
+            <li class="nav-item ms-lg-3">
+              <a class="btn btn-accent px-4" href="#booking">Book Online</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+<main>
+<style>
+  #rhapsody-rinse-terms-and-conditions {
+    padding-top: 7rem;
+  }
+</style>
+<section id="rhapsody-rinse-terms-and-conditions">
+    <h2 style="font-size: 2.25rem; font-weight: 700; margin-bottom: 2rem;">Terms and Conditions for Rhapsody Rinse</h2>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">Welcome to the online platform of Rhapsody Rinse. These Terms and Conditions govern your use of our website and the services we offer. By accessing or using our online platform, you agree to comply with and be bound by these terms. If you do not agree with any part of these terms, you must not use our website or services.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">1. Services Offered</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">Rhapsody Rinse provides various car wash and detailing services, including:</p>
+    <ul style="list-style: disc; margin-left: 2rem; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">Express exterior car washes</li>
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">Interior vacuuming</li>
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">Premium detailing services, such as waxing, polishing, and odor removal</li>
+    </ul>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">Our website is designed to showcase these packages and facilitate online booking for your convenience.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">2. Online Booking and Appointments</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">When you book a service through our online platform, you agree to provide accurate and complete information. All bookings are subject to availability and confirmation. A confirmation email or message will be sent to you upon successful booking. We reserve the right to cancel or reschedule appointments due to unforeseen circumstances, in which case we will notify you as soon as possible.</p>
+    <ul style="list-style: none; margin-left: 0; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;"><strong>Cancellation Policy:</strong> Please refer to our separate Cancellation Policy (if applicable) for details on modifying or canceling your booked services.</li>
+    </ul>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">3. Pricing and Payments</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">All prices for services are displayed on our website and are subject to change without prior notice. Payment for services booked online must be made through the methods specified on our platform. All transactions are secure and compliant with industry standards. By completing a booking, you authorize us to charge the specified amount for the selected services.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">4. User Conduct</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">You agree to use our online platform only for lawful purposes and in a way that does not infringe the rights of, restrict, or inhibit anyone else's use and enjoyment of the website. Prohibited behavior includes harassing or causing distress or inconvenience to any other user, transmitting obscene or offensive content, or disrupting the normal flow of dialogue within our website.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">5. Intellectual Property</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">All content on this website, including text, graphics, logos, images, and software, is the property of Rhapsody Rinse or its content suppliers and is protected by international copyright laws. You may not reproduce, distribute, modify, create derivative works of, publicly display, publicly perform, republish, download, store, or transmit any of the material on our website without our prior written consent.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">6. Disclaimer of Warranties</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">Our services and website are provided on an "as is" and "as available" basis without any warranties of any kind, either express or implied, including, but not limited to, implied warranties of merchantability, fitness for a particular purpose, or non-infringement. Rhapsody Rinse does not warrant that the website will be uninterrupted, error-free, or free of viruses or other harmful components.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">7. Limitation of Liability</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">To the fullest extent permitted by law, Rhapsody Rinse shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages, including but not limited to, loss of profits, data, use, goodwill, or other intangible losses, resulting from (i) your access to or use of or inability to access or use the service; (ii) any conduct or content of any third party on the service; (iii) any content obtained from the service; and (iv) unauthorized access, use or alteration of your transmissions or content, whether based on warranty, contract, tort (including negligence) or any other legal theory, whether or not we have been informed of the possibility of such damage, and even if a remedy set forth herein is found to have failed of its essential purpose.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">8. Indemnification</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">You agree to indemnify, defend, and hold harmless Rhapsody Rinse, its directors, officers, employees, and agents from and against any and all claims, damages, obligations, losses, liabilities, costs, or debt, and expenses (including but not limited to attorney's fees), resulting from or arising out of (a) your use and access of our online platform and services, or (b) a breach of these Terms.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">9. Changes to Terms</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material, we will provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion. By continuing to access or use our online platform after those revisions become effective, you agree to be bound by the revised terms.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">10. Governing Law</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">These Terms shall be governed and construed in accordance with the laws of the State of New York, USA, without regard to its conflict of law provisions.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">11. Contact Information</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">If you have any questions about these Terms and Conditions for Rhapsody Rinse, please contact us:</p>
+    <ul style="list-style: none; margin-left: 0; margin-bottom: 1rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;"><strong>Address:</strong> Jefferson Street, New York, New York, 11221, USA</li>
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;"><strong>Phone:</strong> +13052467426</li>
+    </ul>
+
+    <p style="font-size: 1rem; margin-top: 2rem;">Last Updated: 01 January 2024</p>
+</section>
+</main>
+<footer class="footer mt-auto py-5">
+    <div class="container text-center text-md-start">
+      <div class="row gy-4">
+        <div class="col-md-4">
+          <h5 class="footer-brand mb-3">Rhapsody Rinse</h5>
+          <p class="text-light">Your premier destination for a sparkling clean ride. Quality service with a smile!</p>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-uppercase fw-bold mb-3" style="color: var(--primary-500);">Contact Us</h6>
+          <p class="text-light mb-1">Jefferson Street, New York, New York, 11221, USA</p>
+          <p class="text-light mb-1">Phone: <a href="tel:+13052467426">+1 (305) 246-7426</a></p>
+          <p class="text-light mb-1">Email: <a href="mailto:info@rhapsodyrinse.com">info@rhapsodyrinse.com</a></p>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-uppercase fw-bold mb-3" style="color: var(--primary-500);">Legal</h6>
+          <ul class="list-unstyled">
+            <li><a href="./privacy.html" class="text-light">Privacy Policy</a></li>
+            <li><a href="./tos.html" class="text-light">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4 border-secondary">
+      <div class="text-center text-light">
+        <p class="mb-0">© 2024 Rhapsody Rinse. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  
+  <div id="cookieConsentBanner">
+    <span>We use cookies to ensure you get the best experience on our website.</span>
+    <button id="acceptCookies">Accept</button>
+  </div>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+    (function () {
+      'use strict'
+
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.querySelectorAll('.needs-validation')
+
+      // Loop over them and prevent submission
+      Array.prototype.slice.call(forms)
+        .forEach(function (form) {
+          form.addEventListener('submit', function (event) {
+            if (!form.checkValidity()) {
+              event.preventDefault()
+              event.stopPropagation()
+            }
+
+            form.classList.add('was-validated')
+          }, false)
+        })
+    })()
+
+    // Cookie Consent Logic
+    document.addEventListener('DOMContentLoaded', function() {
+        const consentBanner = document.getElementById('cookieConsentBanner');
+        const acceptButton = document.getElementById('acceptCookies');
+        const cookieName = 'consent_Rhapsody Rinse_cookies'; // Unique prefix + company name
+
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for(let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+
+        function setCookie(name, value, days) {
+            let expires = "";
+            if (days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + (value || "")  + expires + "; path=/";
+        }
+
+        if (!getCookie(cookieName)) {
+            consentBanner.style.display = 'block';
+        }
+
+        acceptButton.addEventListener('click', function() {
+            setCookie(cookieName, 'accepted', 365); // Consent valid for 1 year
+            consentBanner.style.display = 'none';
+        });
+    });
+  </script>
+</body>
+</html>
